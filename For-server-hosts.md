@@ -1,0 +1,1 @@
+These wiki pages are specifically for server hosts
