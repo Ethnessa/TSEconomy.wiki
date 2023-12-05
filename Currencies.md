@@ -24,3 +24,29 @@ As of [Pre Release 11](https://github.com/Average-Org/TSEconomy/releases/tag/pre
 
 ### Important Note
 While configuring your currencies, it's essential to ensure that the `InternalName` for each currency is unique. This uniqueness is vital for maintaining the integrity of the database and the internal logic of TSEconomy.
+
+### For plugin developers
+As a plugin developer, or potential contributor to TSEconomy, you can fetch `Currency` objects like so:
+
+Firstly, you should have a using directive for `using TSEconomy.Configuration.Models;`
+
+You can then fetch currencies like so:
+```cs
+        public void Example()
+        {
+            // Fetch the first currency in the list (usually the default currency)
+            var currency = Currency.GetFirst();
+
+            // Fetch a currency by display name
+            currency = Currency.Get("Gold");
+
+            // Fetch a currency by symbol
+            currency = Currency.Get("$");
+
+            // Fetch a currency by it's internal name
+            currency = Currency.Get("gold");
+        }
+```
+
+If the currency is valid, it will return a `Currency` object. Otherwise, this will return null. Please be mindful of this, a currency will not always be retrieved if the information is incorrect.
+
